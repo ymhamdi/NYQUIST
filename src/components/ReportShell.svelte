@@ -31,6 +31,18 @@
   const notesKey = $derived(`nyq-notes-${store.key}`)
   let who = $state({ name: 'Youssef El Mhamdi', group: 'IIA 3/1', school: 'INSAT' })
   let notes = $state('')
+  let root: HTMLElement
+  let busy = $state('')
+  /** the .docx is built on demand: its code is loaded only on click */
+  async function word() {
+    busy = 'Préparation du document Word…'
+    try {
+      await (await import('../lib/docx')).downloadDocx(root, `compte-rendu-tp${tp.number}-${store.key}.docx`)
+      busy = ''
+    } catch {
+      busy = 'Échec de la création du document Word.'
+    }
+  }
   const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
   $effect(() => {
     try {
@@ -53,13 +65,15 @@
   const show = (v: number | number[]) => (Array.isArray(v) ? v.map((x) => fmt(x, 6)).join(' ; ') : fmt(v, 6))
 </script>
 
-<div class="report">
+<div class="report" bind:this={root}>
   <div class="toolbar no-print card">
     <p>
-      Vérifiez vos nom, groupe et observations, puis <strong>Imprimer → Enregistrer au format PDF</strong>. Les figures et les valeurs sont celles des
+      Vérifiez vos nom, groupe et observations, puis <strong>Imprimer → Enregistrer au format PDF</strong>, ou téléchargez le document Word (figures, formules et programmes compris). Les figures et les valeurs sont celles des
       curseurs du TP ; pour les changer, <a href={tpHref}>revenez à la page du TP</a>.
     </p>
     <button class="btn" type="button" onclick={() => window.print()}>Imprimer / enregistrer en PDF</button>
+    <button class="btn ghost" type="button" onclick={word} disabled={!!busy && busy.endsWith('…')}>Télécharger en Word (.docx)</button>
+    <span role="status">{busy}</span>
   </div>
 
   <section class="cover">
