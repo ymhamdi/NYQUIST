@@ -16,3 +16,9 @@ export const MCU_DEFAULTS = {
   /** sampling frequency of the IIR filter (given in normalized frequency) */
   filtreFe: 1000,
 }
+
+/**
+ * The MCU panels get these values as a prop from the Astro page (rendered at
+ * build time), so that the browser does not load the TP2 script to read U.
+ */
+export type McuDefaults = typeof MCU_DEFAULTS

@@ -124,6 +124,14 @@ for k = 1:numel(fe_liste)
 end
 amplitude_max
 f_pic
+% Une autre fréquence d'échantillonnage, pour vérifier la règle :
+fe_essai = 1500;                % @param fe_essai [Hz] 500..6000/50 fréquence d'échantillonnage à essayer
+f_vue_essai = abs(f0 - fe_essai*round(f0/fe_essai))
+n_essai = 0:floor(tmax*fe_essai + 1e-9);
+xn_essai = sin(2*pi*f0*n_essai/fe_essai + phi);
+[H_essai, f_essai] = freqz(xn_essai, 1, nfft, fe_essai);
+f_essai = f_essai(:).';
+module_essai = abs(H_essai(:)).';
 
 %% 1.3.1 Signal sinusoïdal x(t) : T0 = 1 ms, tmax = 20 ms, pas de 20 µs
 phi13_pi = 0;                   % @param phi13_pi 0..2/0.05 phase en multiples de pi (partie 1.3)
@@ -191,6 +199,20 @@ for k = 1:numel(N_liste)
     rsb_fe_test(k) = rsb(x_test, quantifier(x_test, A, N_liste(k)));
 end
 rsb_fe_test
+% Un autre nombre de niveaux, et le RSB en fonction du nombre de bits :
+N_essai = 16;                   % @param N_essai {4, 8, 16, 32, 128, 512, 1024} nombre de niveaux à essayer
+rsb_essai = [rsb(x13, quantifier(x13, A, N_essai)), rsb(x13_c, quantifier(x13_c, A, N_essai)), rsb(x_test, quantifier(x_test, A, N_essai))]
+rsb_theorique_essai = 6.02*log2(N_essai) + 1.76
+b_courbe = 2:12;
+rsb_courbe = zeros(3, numel(b_courbe));
+for i = 1:numel(b_courbe)
+    Ni = 2^b_courbe(i);
+    rsb_courbe(:, i) = [rsb(x13, quantifier(x13, A, Ni)); rsb(x13_c, quantifier(x13_c, A, Ni)); rsb(x_test, quantifier(x_test, A, Ni))];
+end
+figure('Name', '1.3.5 - RSB');
+plot(b_courbe, 6.02*b_courbe + 1.76, 'k--', b_courbe, rsb_courbe, 'o-'); grid on;
+xlabel('b = log_2 N (bits)'); ylabel('RSB (dB)');
+legend('théorie 6.02 b + 1.76', 'f_e = 4 f_0', 'pas de 20 µs', sprintf('f_e = %g Hz, 1 s', fe_test), 'Location', 'northwest');
 
 %% Fonctions locales (doivent rester à la fin du script)
 function e = ecart_decalage(x, exclus, i)

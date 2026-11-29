@@ -1,0 +1,17 @@
+---
+import Report from '../../../components/ts-tp2/Report.svelte'
+import { TP } from '../../../content/tsTp2'
+import Base from '../../../layouts/Base.astro'
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+---
+
+<Base
+  title={`Compte rendu — TP${TP.number}`}
+  description="Compte rendu imprimable du TP2 de traitement du signal (convolution) : programmes, calculs analytiques, figures, résultats, conclusions et script MATLAB avec les valeurs choisies. PDF ou Word."
+  section="rapport"
+>
+  <div class="wrap">
+    <Report client:load errataBase={`${base}errata/`} tpHref={`${base}signal/tp2/`} />
+  </div>
+</Base>

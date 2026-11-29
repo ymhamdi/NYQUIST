@@ -82,7 +82,7 @@
       <dd>{today}</dd>
     </dl>
     <p class="gen">Calculs et figures produits par Nyquist ; script MATLAB en annexe, exécutable tel quel (mêmes valeurs que les figures).</p>
-    {#if !tp.verified}<p class="gen">Énoncé transcrit, non vérifié sur le fascicule original.</p>{/if}
+    {#if tp.sourceNote}<p class="gen">{tp.sourceNote}</p>{/if}
   </section>
 
   <section class="params">
@@ -105,14 +105,14 @@
   {@render children()}
 
   <section class="obs">
-    <h2>Observations et conclusion</h2>
+    <h2 id="observations">Observations et conclusion</h2>
     <label class="no-print" for="notes">Vos observations (elles apparaissent dans le PDF) :</label>
     <textarea id="notes" class="no-print" rows="8" bind:value={notes} onchange={persist}></textarea>
     <div class="print-only notes">{notes || '…'}</div>
   </section>
 
   <section class="annex">
-    <h2>Annexe — script MATLAB <code>{scriptName}</code></h2>
+    <h2 id="annexe">Annexe — script MATLAB <code>{scriptName}</code></h2>
     <p>Script rendu, avec les valeurs utilisées dans ce compte rendu.</p>
     <pre><code>{#each lines as l, i (i)}<span class="ln"><span class="no" aria-hidden="true">{i + 1}</span>{@html highlightLine(l) || ' '}</span>{/each}</code></pre>
   </section>

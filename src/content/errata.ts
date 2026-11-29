@@ -9,12 +9,16 @@
 import aeTp2Source from '../../matlab/automatique/tp2_discretisation.m?raw'
 import aeTp3Source from '../../matlab/automatique/tp3_stabilite_precision.m?raw'
 import aeTp4Source from '../../matlab/automatique/tp4_regulation_pid.m?raw'
+import tsTp1Source from '../../matlab/signal/tp1_signaux_discrets.m?raw'
+import tsTp2Source from '../../matlab/signal/tp2_convolution.m?raw'
 import tsTp3Source from '../../matlab/signal/tp3_tfd.m?raw'
 import tsTp4Source from '../../matlab/signal/tp4_filtres_numeriques.m?raw'
 import { dcgain, feedback, poles, tf } from '../engine/lti'
 import { defaults, parseParams } from '../engine/matlabScript'
 import { SETTLING_DIVISOR } from '../engine/mcu'
 import { aeTp2, type AeTp2Params } from '../engine/tp/aeTp2'
+import { tsTp1Quantization, tsTp1Sampling, type TsTp1Params } from '../engine/tp/tsTp1'
+import { programme01, programme02, tsTp2PartA, type TsTp2Params } from '../engine/tp/tsTp2'
 import { tsTp3, type TsTp3Params } from '../engine/tp/tsTp3'
 import { tsTp4, type TsTp4Params } from '../engine/tp/tsTp4'
 import { fmt, pct, polyText } from '../lib/format'
@@ -23,6 +27,12 @@ import { MCU_DEFAULTS } from './mcu'
 const ae2 = defaults(aeTp2Source) as unknown as AeTp2Params
 const ae3 = defaults(aeTp3Source) as Record<string, number>
 const ae4 = defaults(aeTp4Source) as Record<string, number>
+const ts1d = defaults(tsTp1Source) as unknown as TsTp1Params
+const ts1s = tsTp1Sampling(ts1d)
+const ts1q = tsTp1Quantization(ts1d)
+const ts2a = tsTp2PartA(defaults(tsTp2Source) as unknown as TsTp2Params)
+const p01 = programme01(false).entete
+const p02 = programme02(false)
 const ts3 = tsTp3(defaults(tsTp3Source) as unknown as TsTp3Params)
 const ts4 = tsTp4(defaults(tsTp4Source) as unknown as TsTp4Params)
 const sec = (v: number) => `${fmt(v, 4)} s`
@@ -33,6 +43,10 @@ const L_PRINTED = parseParams(aeTp2Source).find((p) => p.name === 'L')!.choices!
 const motorPrinted = aeTp2({ ...ae2, L: L_PRINTED })['IV.1']
 const fastPole = Math.min(...poles(motorPrinted.Gm).map((p) => p.re))
 const f0 = ts3.Q1.f0
+/** TS TP1: the sine's frequency, its "Nyquist frequency" and twice it */
+const t1f0 = ts1s['1.2.1'].f0
+const feNyq = ts1q['1.3.2'].fe_nyquist
+const kHz = (v: number) => `${fmt(v / 1000, 3)} kHz`
 const rii = ts4['II.1']
 const mcu = MCU_DEFAULTS
 
@@ -75,8 +89,8 @@ export const ERRATA_AE: Erratum[] = [
 ]
 
 export const ERRATA_TS: Erratum[] = [
-  { id: 'E-TS1', where: 'TP1, partie 1.2', says: 'Signal de 1 kHz échantillonné à 2 kHz.', issue: "Sinus ou cosinus ? À fe = 2f₀, un sinus donne x[n] = 0 et un cosinus ±1 : conclusions opposées.", choice: 'Énoncé indisponible : choix laissé ouvert (sinus et cosinus).' },
-  { id: 'E-TS2', where: 'TP1, partie 1.3', says: '« Fréquence de Nyquist fc »', issue: 'fe/2 (définition usuelle) ou 2·fmax (cadence de Nyquist) ? Cela change fe.', choice: 'Énoncé indisponible : les deux lectures.' },
+  { id: 'E-TS1', where: 'TP1, partie 1.2', says: '« Générer un signal sinusoïdal x(t) de période T0 = 1 ms »', issue: `Sinus ou cosinus ? Le fascicule ne le dit pas. À fe = 2f₀ = ${kHz(2 * t1f0)}, un sinus donne x[n] = 0 et un cosinus ±1 : conclusions opposées.`, choice: "x(t) = sin(2πf₀t + φ), φ = 0 par défaut, avec un curseur φ. À fe = 2f₀, φ = 0 donne des échantillons nuls et φ = π/2 une alternance ±1 : la question « Observer et conclure » s'en sert." },
+  { id: 'E-TS2', where: 'TP1, question 1.3.2', says: '« Déterminer fe la fréquence de Nyquist de ce signal. »', issue: "Le symbole est flou sur la photo ; c'est le même que le « fe » de la question 1.2.2 (lecture probable). Le fascicule appelle donc « fréquence de Nyquist » la fréquence d'échantillonnage minimale 2f₀, alors qu'au sens usuel la fréquence de Nyquist est fe/2.", choice: `fe = 2f₀ = ${kHz(feNyq)}, et l'échantillonnage de la question 1.3.3 à 2 × fe = ${kHz(ts1q['1.3.3'].fe13)}. Le sens usuel est rappelé sur la page.` },
   { id: 'E-TS3', where: 'TP3, question 8', says: '« effet du retard »', issue: `Le −π/3 est un déphasage, équivalent à un retard de 1/${fmt(1 / ts3.Q8.tau_retard, 4)} s à ${fmt(f0)} Hz.`, choice: 'Les deux points de vue sont expliqués.' },
   { id: 'E-TS4', where: 'TP3, question 12', says: '« x5[n] = x4[n] si n ≤ N ; 0 si N ≤ n ≤ 2^p »', issue: 'Les deux intervalles se chevauchent en n = N, et la longueur serait 2^p + 1.', choice: 'Longueur 2^p.' },
   { id: 'E-TS5', where: 'TP3, question 1', says: '« sur une durée tmax = 0.1 s »', issue: `N = ${ts3.Q1.N} (n = 0 … N−1) ou ${ts3.Q1.N + 1} (t = 0:Te:tmax). Avec ${ts3.Q1.N + 1} points, ${fmt(f0)} Hz tombe entre deux raies.`, choice: `N = ${ts3.Q1.N} par défaut, bouton pour ${ts3.Q1.N + 1}.` },
@@ -86,4 +100,9 @@ export const ERRATA_TS: Erratum[] = [
   { id: 'E-TS9', where: 'TP4, question II.1', says: "« l'ordre du filtre N = 32 »", issue: `${rii.N} est le nombre d'échantillons de h[n] ; le filtre est d'ordre ${rii.a.length - 1}.`, choice: 'Signalé.' },
   { id: 'E-TS10', where: 'TP3, question 8', says: '« comparées à X2(f) »', issue: 'x3 a une amplitude 1 et x2 une amplitude 3 : la comparaison mélange le retard et un facteur 1/3.', choice: `Comparaison ajoutée avec 5 + cos(2π·${fmt(f0)}·nTe), qui isole le retard.` },
   { id: 'E-TS11', where: 'TP4, partie II, « Vers le microcontrôleur » (hors fascicule)', says: 'Le filtre RII est donné en fréquence normalisée.', issue: "Pour programmer une carte, il faut une fréquence d'échantillonnage Fe, non donnée.", choice: `Fe = ${fmt(mcu.filtreFe)} Hz par défaut, réglable ; la réponse est tracée de 0 à Fe/2.` },
+  { id: 'E-TS12', where: 'TP2, question A.5', says: '« f(n) = exp(0.1n) 0 ≤ n ≤ M−1 ; 0 ailleurs N=3 »', issue: "f est écrit sur 0 ≤ n ≤ M−1 mais marqué N=3, alors que h, sur la même plage, est marqué M=2N.", choice: `Coquille : f a la longueur N = ${ts2a['A.5'].Nf} et h la longueur M = 2N = ${ts2a['A.5'].Mh}. Les deux longueurs restent réglables.` },
+  { id: 'E-TS13', where: 'TP2, programme 01 (convolution linéaire)', says: '« n=0:20; » ; « for k=0:rg+rx-1; » ; « Ajouter des zéros à x et des zéros à y » ; « fx1y1 » ; « Représenter sur la figure 2 »', issue: `g a ${p01.g.length} échantillons au lieu de M = 2N = ${2 * p01.x.length}. La boucle calcule ${p01.y.length} valeurs de y au lieu de ${p01.rg + p01.rx - 1} : la dernière est toujours nulle (${fmt(p01.y[p01.y.length - 1])}). Les commentaires écrivent y pour g et fx1y1 pour fx1g1, et annoncent la figure 2 pour la figure (3). Vérifié en exécutant le programme dans Octave.`, choice: `Version corrigée au plus près du texte : n=0:19, boucle jusqu'à rg+rx−2, zéros rx−1 et rg−1 pour la fft, commentaires et figure corrigés : ${programme01(true).entete.y.length} valeurs, comme conv. Les deux versions sont affichées côte à côte.` },
+  { id: 'E-TS14', where: 'TP2, programme 02 (convolution circulaire)', says: '« for k=0:length(x); » ; « les deux séquences, x et y, soient de même taille »', issue: `La boucle tourne N + 1 = ${p02.entete.x.length + 1} fois. Au passage k = 0, elle écrit dans y(1) la valeur de y(N − 1) (${fmt(p02.premier, 6)}), aussitôt écrasée au passage k = 1 ; le résultat final reste juste, pour tout x (vérifié dans Octave avec un x non constant). Le commentaire écrit y pour g, et la figure 2 annoncée est la figure (3).`, choice: 'Version corrigée au plus près du texte : N passages, y(k+1) = y(m) pour m = k, commentaire corrigé. Les deux versions sont affichées côte à côte.' },
+  { id: 'E-TS15', where: 'TP1 et TP2, coquilles', says: '« TP 0 2 » ; « combinée avec "plot, de façon » ; « Pour se faire » ; « dressé à l’enseignent » ; « reversement temporel » ; « données par. » ; pas de question B.5', issue: 'Fautes de frappe ; la partie B passe de la question 4 à la question 6.', choice: 'Citées telles quelles ; la numérotation du fascicule est gardée (B.6 sans B.5).' },
+  { id: 'E-TS16', where: 'TP1, question 1.3.4', says: '« quantificateur linéaire (sans bruit de saturation) ayant N = 64 et 256 niveaux »', issue: "L'amplitude du sinus, donc la plage du quantificateur, n'est pas donnée.", choice: `Amplitude A = ${fmt(ts1q['1.3.4'].A)}, quantificateur à N niveaux sur [−A, A], niveaux au milieu de chaque intervalle (pas q = 2A/N). Le rapport signal-à-bruit n'en dépend pas.` },
 ]

@@ -17,6 +17,10 @@ export interface Question {
   /** page of the fascicule; null when the statement is an unverified transcription */
   page: number | null
   types: QType[]
+  /** where the statement comes from, shown when there is no page number */
+  source?: string
+  /** a reading note on the statement (e.g. a blurry symbol) */
+  readingNote?: string
 }
 
 export interface TpMeta {
@@ -28,6 +32,10 @@ export interface TpMeta {
   but?: string
   /** false when the statement comes from an unverified transcription */
   verified: boolean
+  /** the statement comes from photos of the handout pages, transcribed word for word */
+  photo?: boolean
+  /** sentence on the report's cover about where the statements come from */
+  sourceNote?: string
 }
 
 export const findQuestion = (qs: Question[], id: string): Question => {

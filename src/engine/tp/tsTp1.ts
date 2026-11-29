@@ -15,6 +15,8 @@ export interface TsTp1Params {
   phi13_pi: number
   N_liste: number[]
   fe_test: number
+  fe_essai: number
+  N_essai: number
 }
 
 /** Octave's base:inc:limit (elements base + k·inc, the last one clipped to the limit). */
@@ -98,8 +100,8 @@ export function tsTp1Operations(p: Pick<TsTp1Params, 'tfin' | 'T1' | 'T2'>) {
 }
 
 /** 1.2: x(t), its samples at each fe, their freqz spectra, the frequency seen. */
-export function tsTp1Sampling(p: Pick<TsTp1Params, 'phi_pi' | 'fe_liste' | 'nfft'>) {
-  const { phi_pi, fe_liste, nfft } = p
+export function tsTp1Sampling(p: Pick<TsTp1Params, 'phi_pi' | 'fe_liste' | 'nfft' | 'fe_essai'>) {
+  const { phi_pi, fe_liste, nfft, fe_essai } = p
   const T0 = 1e-3
   const f0 = 1 / T0
   const tmax = 20e-3
@@ -114,17 +116,30 @@ export function tsTp1Sampling(p: Pick<TsTp1Params, 'phi_pi' | 'fe_liste' | 'nfft
   const module_liste = spectra.map((s) => s.H.map((h) => Math.hypot(h.re, h.im)))
   const amplitude_max = module_liste.map((m) => m[argmax(m)])
   const f_pic = module_liste.map((m, k) => (amplitude_max[k] > 1e-9 ? f_liste[k][argmax(m)] : NaN))
+  const n_essai = range(0, Math.floor(tmax * fe_essai + 1e-9))
+  const xn_essai = n_essai.map((v) => Math.sin((2 * Math.PI * f0 * v) / fe_essai + phi))
+  const spEssai = freqz(xn_essai, [1], nfft, fe_essai)
   return {
     '1.2.1': { T0, f0, tmax, dt_c, phi_pi, phi, t_c, x_c },
     '1.2.2': { fe_liste, n_liste, xn_liste, nb_echantillons: xn_liste.map((x) => x.length) },
     '1.2.3': { nfft, f_liste, module_liste },
-    '1.2.4': { f_vue: fe_liste.map((fe) => Math.abs(f0 - fe * Math.round(f0 / fe))), f_pic, amplitude_max },
+    '1.2.4': {
+      f_vue: fe_liste.map((fe) => Math.abs(f0 - fe * Math.round(f0 / fe))),
+      f_pic,
+      amplitude_max,
+      fe_essai,
+      f_vue_essai: Math.abs(f0 - fe_essai * Math.round(f0 / fe_essai)),
+      n_essai,
+      xn_essai,
+      f_essai: spEssai.f,
+      module_essai: spEssai.H.map((h) => Math.hypot(h.re, h.im)),
+    },
   }
 }
 
 /** 1.3: Nyquist frequency, sampling at twice it, quantization, practical vs theoretical SNR. */
-export function tsTp1Quantization(p: Pick<TsTp1Params, 'phi13_pi' | 'N_liste' | 'fe_test'>) {
-  const { phi13_pi, N_liste, fe_test } = p
+export function tsTp1Quantization(p: Pick<TsTp1Params, 'phi13_pi' | 'N_liste' | 'fe_test' | 'N_essai'>) {
+  const { phi13_pi, N_liste, fe_test, N_essai } = p
   const f0 = 1 / 1e-3
   const tmax = 20e-3
   const phi13 = phi13_pi * Math.PI
@@ -143,6 +158,9 @@ export function tsTp1Quantization(p: Pick<TsTp1Params, 'phi13_pi' | 'N_liste' | 
   const rsb_pratique = x13q.map((xq) => rsb(x13, xq))
   const n_test = range(0, Math.floor(1 * fe_test + 1e-9))
   const x_test = n_test.map((v) => Math.sin((2 * Math.PI * f0 * v) / fe_test + phi13))
+  const three = (N: number) => [rsb(x13, quantifier(x13, A, N)), rsb(x13_c, quantifier(x13_c, A, N)), rsb(x_test, quantifier(x_test, A, N))]
+  const b_courbe = range(2, 12)
+  const cols = b_courbe.map((b) => three(2 ** b))
   return {
     '1.3.1': { phi13_pi, phi13, x13_c, t_c },
     '1.3.2': { fe_nyquist },
@@ -158,6 +176,11 @@ export function tsTp1Quantization(p: Pick<TsTp1Params, 'phi13_pi' | 'N_liste' | 
       n_test,
       x_test,
       rsb_fe_test: N_liste.map((N) => rsb(x_test, quantifier(x_test, A, N))),
+      N_essai,
+      rsb_essai: three(N_essai),
+      rsb_theorique_essai: 6.02 * Math.log2(N_essai) + 1.76,
+      b_courbe,
+      rsb_courbe: [0, 1, 2].map((r) => cols.map((c) => c[r])),
     },
   }
 }

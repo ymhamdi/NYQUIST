@@ -13,13 +13,15 @@
   import QuestionHead from '../QuestionHead.svelte'
   import ZPlane from '../ZPlane.svelte'
   import LazyPanel from '../LazyPanel.svelte'
-  import { MCU_DEFAULTS } from '../../content/mcu'
+  import type { McuDefaults } from '../../content/mcu'
 
   interface Props {
+    /** the MCU panel's defaults, from the page (not used in the report) */
+    mcu?: McuDefaults
     report?: boolean
     errataBase: string
   }
-  let { report = false, errataBase }: Props = $props()
+  let { report = false, errataBase, mcu }: Props = $props()
   const v = ts4.values
   $effect(() => ts4.restore())
   const spec = (n: string) => ts4.specs.find((s) => s.name === n)!
@@ -148,8 +150,8 @@
           title: "Filtre passe-bas RII du second ordre (TP4, partie II)",
           b: c1.b,
           a: c1.a,
-          FeDefault: MCU_DEFAULTS.filtreFe,
-          note: `La fréquence d'échantillonnage n'est pas donnée : ${fmt(MCU_DEFAULTS.filtreFe)} Hz par défaut (errata E-TS11). Elle ne change que l'axe des fréquences et le réglage du timer.`,
+          FeDefault: mcu!.filtreFe,
+          note: `La fréquence d'échantillonnage n'est pas donnée : ${fmt(mcu!.filtreFe)} Hz par défaut (errata E-TS11). Elle ne change que l'axe des fréquences et le réglage du timer.`,
         }}
       />
     </article>

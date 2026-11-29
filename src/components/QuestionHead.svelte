@@ -16,7 +16,10 @@
   </p>
   <blockquote class="statement">
     <q>{q.text}</q>
-    <footer class="muted">{#if q.page !== null}Fascicule, p. {q.page}{:else}Énoncé transcrit, non vérifié sur le fascicule original{/if}</footer>
+    <footer class="muted">
+      {q.page !== null ? `Fascicule, p. ${q.page}` : q.source}{#if q.readingNote}
+        · {q.readingNote}{/if}
+    </footer>
   </blockquote>
 </header>
 

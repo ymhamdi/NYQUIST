@@ -24,6 +24,8 @@ export const sup = (a: MathNode, b: MathNode): MathNode => `<msup>${row(a)}${row
 export const paren = (...xs: MathNode[]): MathNode => row(mo('('), ...xs, mo(')'))
 export const abs = (...xs: MathNode[]): MathNode => row(mo('|'), ...xs, mo('|'))
 export const sqrt = (...xs: MathNode[]): MathNode => `<msqrt>${xs.join('')}</msqrt>`
+/** a big operator with limits below and above (Σ from lo to hi) */
+export const underover = (base: MathNode, lo: MathNode, hi: MathNode): MathNode => `<munderover>${row(base)}${row(lo)}${row(hi)}</munderover>`
 export const eq = (...xs: MathNode[]): MathNode => xs.join(mo('='))
 
 /** z − p, written z + |p| when p < 0 */

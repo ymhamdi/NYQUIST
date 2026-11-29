@@ -1,6 +1,7 @@
 ---
 import PartI from '../../components/ts-tp4/PartI.svelte'
 import PartII from '../../components/ts-tp4/PartII.svelte'
+import { MCU_DEFAULTS } from '../../content/mcu'
 import { PART_I, PART_II, TP } from '../../content/tsTp4'
 import TpLayout from '../../layouts/TpLayout.astro'
 
@@ -19,5 +20,5 @@ const errataBase = `${base}errata/`
   dsPath="ds/signal/"
 >
   <PartI client:idle errataBase={errataBase} />
-  <PartII client:visible errataBase={errataBase} />
+  <PartII client:visible errataBase={errataBase} mcu={MCU_DEFAULTS} />
 </TpLayout>

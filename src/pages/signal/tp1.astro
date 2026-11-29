@@ -1,0 +1,22 @@
+---
+import Part11 from '../../components/ts-tp1/Part11.svelte'
+import Part12 from '../../components/ts-tp1/Part12.svelte'
+import Part13 from '../../components/ts-tp1/Part13.svelte'
+import { PARTS, TP, questionsOf } from '../../content/tsTp1'
+import TpLayout from '../../layouts/TpLayout.astro'
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const errataBase = `${base}errata/`
+---
+
+<TpLayout
+  tp={TP}
+  description="Signaux discrets : période d'une somme de signaux (PPCM), échantillonnage et repliement spectral, quantification et rapport signal-à-bruit. Calculs, figures et code MATLAB qui suivent les curseurs."
+  parts={PARTS.map((p) => ({ id: p.id, questions: questionsOf(p.id) }))}
+  reportPath="rapport/signal/tp1/"
+  dsPath="ds/signal/"
+>
+  <Part11 client:idle />
+  <Part12 client:visible errataBase={errataBase} />
+  <Part13 client:visible errataBase={errataBase} />
+</TpLayout>
