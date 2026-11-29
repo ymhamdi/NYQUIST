@@ -101,3 +101,18 @@ Kinds of numbers, never mixed: **measured** (a run or a capture), **computed** (
 | X14 | `src/scene/chain.ts` line 547 (code, not a doc) | — | in 1 of 7 capture runs the home page logged "Failed to execute 'arc' … The radius provided (−0.70875) is negative"; not reproduced in the 6 others. A negative `zone.s` would also stop the animation loop, since the exception is thrown before the next frame is requested |
 
 The README uses none of X1–X13 as stated: where a number is needed it takes the code's value above. The old README is kept as written in `docs/overview.md`, with a note pointing here.
+
+## Added on 29 Nov 2026 (branch `ts-tp1-tp2`): Signal TP1 and TP2
+
+These rows replace C3, C4, C7 and K10 above for the README lines that changed.
+
+| # | Claim | Value | Source | Status |
+|---|---|---|---|---|
+| T1 | Signal TP1–TP2 statements | photos of the handout pages, transcribed word for word by the user; one blurry symbol (1.3 Q2) read as « fe », lecture probable | `COVERAGE.md` source [TS-photo]; `src/content/tsTp1.ts`, `tsTp2.ts` | branch |
+| T2 | Signal TP1–TP2 questions | **24**: TP1 13 (1.1 Q1–Q4, 1.2 Q1–Q4, 1.3 Q1–Q5), TP2 11 (A.1–A.6, B.1–B.4, B.6; no B.5) | `src/content/tsTp1.ts`, `tsTp2.ts` (question entries) | branch, counted |
+| T3 | Pages built | **22** (adds `/signal/tp1/`, `/signal/tp2/` and their comptes rendus) | `npm run build` ("22 page(s) built") | run 29 Nov |
+| T4 | Errata entries | **43**: 27 Automatique, 16 Signal (E-TS12–E-TS16 added; E-TS1 and E-TS2 settled) | `src/content/errata.ts` | branch, counted |
+| T5 | The handout's programmes, run in Octave | Programme 01: g has 21 samples (M = 2N = 20 expected), y 31 samples, the last one 0 (30 expected = rg + rx − 1); Programme 02: loop runs N + 1 = 11 times, y(1) first holds y(N − 1) = 13.753 with a non-constant x, final y right for any x | `reference/signal_tp2_programme0*_fascicule.json`; Octave run of 29 Nov (prototype outside the repo for the non-constant x) | branch, checked |
+| T6 | Mode DS subjects checked | **2 400**: Automatique 3 kinds × 200 seeds, Signal 6 kinds × 300 seeds | `tests/exercises/ae.test.ts`, `ts.test.ts`, `tsBasics.test.ts` | branch, checked |
+| T7 | Word export | every report has « Télécharger en Word (.docx) »; checked in Chrome on 4 reports: every XML part parses; TS TP1 22 figures, 6 equations; TS TP2 9 figures, both programmes | `src/lib/docx.ts`, `tests/engine/docx.test.ts`; check script outside the repo | run 29 Nov, checked |
+| T8 | Tests (local) | 169 passed, 50 skipped | `npx vitest run` | run 29 Nov |
