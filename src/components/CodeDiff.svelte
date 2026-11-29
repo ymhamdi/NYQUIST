@@ -40,6 +40,10 @@
     }
   }
   const d = $derived(diff(printed, fixed))
+  const SR = { del: 'ligne retirée : ', add: 'ligne ajoutée : ', '': '' }
+  /** the whole listing as HTML, one string (one {@html} per listing hydrates much faster than one per line) */
+  const listing = (rows: Row[]) =>
+    rows.map((r) => `<span class="ln ${r.mark}"><span class="no" aria-hidden="true">${r.no}</span>${r.mark ? `<span class="sr-only">${SR[r.mark]}</span>` : ''}${highlightLine(r.text) || ' '}</span>`).join('')
   const removed = $derived(d.a.filter((r) => r.mark).length)
   const added = $derived(d.b.filter((r) => r.mark).length)
   let status = $state('')
@@ -72,11 +76,7 @@
     {#each [{ title: 'Programme du fascicule', name: printedName, rows: d.a, text: printed }, { title: 'Version corrigée', name: fixedName, rows: d.b, text: fixed }] as side (side.name)}
       <figure>
         <figcaption><strong>{side.title}</strong> <code>{side.name}</code></figcaption>
-        <pre aria-label={`${side.title} : ${side.name}`}><code
-            >{#each side.rows as r (r.no)}<span class={`ln ${r.mark}`}
-                ><span class="no" aria-hidden="true">{r.no}</span><span class="sr-only">{r.mark === 'del' ? 'ligne retirée : ' : r.mark === 'add' ? 'ligne ajoutée : ' : ''}</span>{@html highlightLine(r.text) || ' '}</span
-              >{/each}</code
-          ></pre>
+        <pre aria-label={`${side.title} : ${side.name}`}><code>{@html listing(side.rows)}</code></pre>
         <div class="actions no-print">
           <button type="button" class="btn ghost" onclick={() => copy(side.text, side.name)}>Copier</button>
           <button type="button" class="btn ghost" onclick={() => download(side.text, side.name)}>Télécharger</button>
@@ -105,17 +105,17 @@
     border-radius: 3px;
   }
   .key.del::before,
-  .ln.del {
+  .diff :global(.ln.del) {
     background: color-mix(in srgb, var(--c2) 16%, transparent);
   }
   .key.add::before,
-  .ln.add {
+  .diff :global(.ln.add) {
     background: color-mix(in srgb, var(--c3) 18%, transparent);
   }
-  .ln.del {
+  .diff :global(.ln.del) {
     box-shadow: inset 3px 0 0 var(--c2);
   }
-  .ln.add {
+  .diff :global(.ln.add) {
     box-shadow: inset 3px 0 0 var(--c3);
   }
   .cols {
@@ -141,12 +141,12 @@
     padding: 0.5rem 0;
     overflow-x: auto;
   }
-  .ln {
+  .diff :global(.ln) {
     display: block;
     white-space: pre;
     padding-right: 0.8rem;
   }
-  .no {
+  .diff :global(.no) {
     display: inline-block;
     width: 2.6em;
     padding-right: 0.8em;
@@ -164,7 +164,7 @@
     margin: 0.2rem 0 0;
     font-size: 0.85rem;
   }
-  .sr-only {
+  .diff :global(.sr-only) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -178,7 +178,7 @@
       overflow: visible;
       font-size: 7.5pt;
     }
-    .ln {
+    .diff :global(.ln) {
       white-space: pre-wrap;
     }
   }

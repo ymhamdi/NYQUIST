@@ -29,6 +29,12 @@ const range = (a: number, b: number) => Array.from({ length: Math.max(0, b - a +
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a)
 export const lcm = (a: number, b: number) => (a * b) / gcd(a, b)
 
+/** true when x(t + i·dt) = x(t) within tol at every kept instant (stops at the first difference). */
+function repeatsAfter(x: readonly number[], exclus: readonly boolean[], i: number, tol: number): boolean {
+  for (let k = 0; k + i < x.length; k++) if (!exclus[k] && !exclus[k + i] && Math.abs(x[k + i] - x[k]) >= tol) return false
+  return true
+}
+
 /** Largest |x(t + i·dt) − x(t)| outside the excluded instants (the script's ecart_decalage). */
 export function ecartDecalage(x: readonly number[], exclus: readonly boolean[], i: number): number {
   let e = 0
@@ -78,7 +84,7 @@ export function tsTp1Operations(p: Pick<TsTp1Params, 'tfin' | 'T1' | 'T2'>) {
   let P_mesuree = NaN
   let iFound = Math.floor((t.length - 1) / 2)
   for (let i = 1; i <= Math.floor((t.length - 1) / 2); i++) {
-    if (ecartDecalage(x3, transition, i) < 1e-9) {
+    if (repeatsAfter(x3, transition, i, 1e-9)) {
       P_mesuree = i * dt
       iFound = i
       break
