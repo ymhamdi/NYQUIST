@@ -7,6 +7,8 @@ import { describe, expect, it } from 'vitest'
 import { aeTp1 } from '../../src/engine/tp/aeTp1'
 import { aeTp2 } from '../../src/engine/tp/aeTp2'
 import { aeTp4 } from '../../src/engine/tp/aeTp4'
+import { tsTp1 } from '../../src/engine/tp/tsTp1'
+import { programme01, programme02, tsTp2 } from '../../src/engine/tp/tsTp2'
 import { tsTp3 } from '../../src/engine/tp/tsTp3'
 import { tsTp4 } from '../../src/engine/tp/tsTp4'
 import { expectCell, loadReference, scriptDefaults, type Tolerance } from '../helpers/reference'
@@ -61,6 +63,35 @@ const CASES: Case[] = [
     min: { 'III.1': 18, 'III.2': 10, 'III.3': 3, 'III.4': 9, 'IV.5': 25, 'IV.6': 10, 'IV.7': 3, 'IV.8': 9 },
     tolFor: Object.fromEntries(STEPINFO_VARS.map((k) => [k, GRID])),
   },
+  {
+    title: 'TS TP1',
+    script: 'signal/tp1_signaux_discrets.m',
+    reference: 'signal_tp1_signaux_discrets',
+    model: tsTp1,
+    header: 'TP1',
+    min: {
+      '1.1.1': 5, '1.1.2': 4, '1.1.3': 6, '1.1.4': 0, '1.2.1': 8, '1.2.2': 4, '1.2.3': 3, '1.2.4': 3,
+      '1.3.1': 3, '1.3.2': 1, '1.3.3': 4, '1.3.4': 4, '1.3.5': 9,
+    },
+  },
+  {
+    title: 'TS TP2',
+    script: 'signal/tp2_convolution.m',
+    reference: 'signal_tp2_convolution',
+    model: tsTp2,
+    header: 'TP2',
+    min: { 'A.1': 2, 'A.2': 6, 'A.3': 2, 'A.4': 5, 'A.5': 8, 'A.6': 7, 'B.1': 6, 'B.2': 5, 'B.3': 1, 'B.4': 3, 'B.6': 7 },
+  },
+  ...([['programme01', programme01], ['programme02', programme02]] as const).flatMap(([name, fn]) =>
+    ([['fascicule', false], ['corrige', true]] as const).map(([which, corrige]) => ({
+      title: `TS TP2 ${name} (${which})`,
+      script: `signal/tp2_${name}_${which}.m`,
+      reference: `signal_tp2_${name}_${which}`,
+      model: () => ({ entete: fn(corrige).entete }),
+      header: '',
+      min: { entete: name === 'programme01' ? 15 : 11 },
+    })),
+  ),
   {
     title: 'TS TP3',
     script: 'signal/tp3_tfd.m',

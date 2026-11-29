@@ -36,6 +36,12 @@ function export_refs(outdir, listfile)
       'matlab/automatique/tp2_discretisation.m'
       'matlab/automatique/tp3_stabilite_precision.m'
       'matlab/automatique/tp4_regulation_pid.m'
+      'matlab/signal/tp1_signaux_discrets.m'
+      'matlab/signal/tp2_convolution.m'
+      'matlab/signal/tp2_programme01_fascicule.m'
+      'matlab/signal/tp2_programme01_corrige.m'
+      'matlab/signal/tp2_programme02_fascicule.m'
+      'matlab/signal/tp2_programme02_corrige.m'
       'matlab/signal/tp3_tfd.m'
       'matlab/signal/tp4_filtres_numeriques.m'
     };

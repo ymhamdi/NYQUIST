@@ -2,7 +2,8 @@ function [cells, fundir] = nyq_split(file)
 % NYQ_SPLIT  Split a MATLAB script into its "%%" cells.
 %   cells(k).id   first word after "%%" (the handout's question number)
 %   cells(k).code the cell's code, with clear/clc removed (they would wipe
-%                 the harness's own variables)
+%                 the harness's own variables), and "subplot 211" written
+%                 subplot(211) (Octave rejects that command syntax)
 % Local functions at the end of the script (valid in MATLAB, not callable
 % from an Octave script) are written to their own files in `fundir`.
 
@@ -44,6 +45,10 @@ function cells = flush(cells, current)
   code = strjoin(current.lines, sprintf('\n'));
   code = regexprep(code, '(^|\n)\s*clear\s*;', '$1');
   code = regexprep(code, '(^|\n)\s*clc\s*;', '$1');
+  % the handout's own programmes (TS TP2): "clear all" and "clc" alone on their line
+  code = regexprep(code, '(^|\n)[ \t]*(clear[ \t]+all|clear|clc)[ \t]*;?[ \t]*(?=\n|$)', '$1');
+  % Octave's subplot rejects the command syntax "subplot 211" that MATLAB accepts
+  code = regexprep(code, 'subplot[ \t]+(\d{3})(?!\w)', 'subplot($1)');
   if isempty(regexprep(code, '\s|%[^\n]*', '')), return; end   % comments only
   id = current.id;
   if any(strcmp({cells.id}, id)), id = sprintf('%s#%d', id, numel(cells) + 1); end
