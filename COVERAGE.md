@@ -3,7 +3,7 @@
 | Course | Source status |
 |---|---|
 | **Automatique linéaire échantillonnée** | ✅ **Checked against the PDF** (`handouts/Fascicule_TP_Automatique_Echantillonnee.pdf`, 18 pages, "Année Universitaire 2024-2025"), on 2026-11-24. **Complete: 4 TPs.** |
-| **Traitement du signal** | ⏳ **The user does not have the PDF.** TP3–TP4 are second-hand transcriptions, flagged "énoncé non vérifié" in the app; TP1–TP2 have no statements and stay "needs handout". |
+| **Traitement du signal** | TP1–TP2: ✅ **photos of the handout pages**, transcribed word for word by the user on 2026-11-29 (source [TS-photo]; one blurry symbol, marked "lecture probable"). TP3–TP4: ⏳ second-hand transcriptions, flagged "énoncé non vérifié" in the app (the user does not have the PDF). |
 
 ## Sources
 
@@ -11,6 +11,7 @@
 |---|---|---|
 | **[AE p.N]** | Automatique fascicule PDF, page N (the page number printed in the footer), read directly. | ✅ First-hand |
 | **[TS-p5]**, **[TS-p6]** | *Traitement du signal* handout (`TP_Traitement_Signal_TP1-4-1.pdf`), pages 5 and 6: verbatim transcription. | Second-hand: re-check word for word against the PDF |
+| **[TS-photo]** | Photos of the *Traitement du signal* handout pages for TP1 and TP2, transcribed word for word by the user (typos included, no page numbers). | First-hand (from the photos); a blurry symbol is flagged "lecture probable" |
 | **[SEC]** | Secondary hints, not verbatim quotes. | **Unverified.** Never used as a statement. |
 | **NEEDS HANDOUT** | No source available. Nothing is guessed. | — |
 
@@ -141,28 +142,66 @@ Cover: *Travaux Pratiques d'Automatique Echantillonnée*, Département Génie Ph
 
 ---
 
-## Traitement du signal — ⏳ PDF not received
+## Traitement du signal — TP1–TP2 from photos, TP3–TP4 second-hand
 
-### TP 1: Signaux discrets — NEEDS HANDOUT (statements)
+### TP 1: Signaux discrets [TS-photo]
 
-The exact statements and the question numbering are **not available yet**.
+Source: photos of the handout pages, transcribed word for word by the user (typos included). No page numbers. In 1.3 Q2 the symbol is blurry: read as « fe », the same glyph as in 1.2 Q2 (**lecture probable**).
 
-Provisional outline **[SEC]**: three parts, 1.1, 1.2 and 1.3. The values below are probably the handout's, but they are unconfirmed.
+**1.1 Opérations sur les signaux discrets**
 
-| Part | Provisional numbering | Subject and values (unconfirmed) | Type | Status |
-|---|---|---|---|---|
-| 1.1 | Q1–Q4 | Operations on signals: t from 0 to 30 s, step 0.01 s; cosine of period 5; square wave of period 3 built from the sign of a sine; their sum and its period; the three plots in one window. | MATLAB, interp. | needs handout |
-| 1.2 | Q1–Q4 | Sampling: f0 = 1 kHz, 20 ms, a "continuous" grid of 20 µs; fe = 4, 2, 1.1 and 0.9 kHz; spectra with `freqz`; conclusion. | MATLAB, interp. | needs handout. **Sine or cosine is decisive at fe = 2 kHz** (E-TS1). |
-| 1.3 | Q1–Q5 | Quantization: Nyquist frequency fc; fe = 2·fc; linear quantizer on [−A, A] with N levels, q = 2A/N, N = 64 and 256; practical vs theoretical SNR. | main, MATLAB, interp. | needs handout. **Meaning of "fréquence de Nyquist"** (E-TS2). |
+| # | Exact statement | Type |
+|---|---|---|
+| 1.1 Q1 | « En utilisant la fonction "cos", générez un signal cosinus de période 5, pour les valeurs de temps t=0:0.01:30. En utilisant "plot", "xlabel" et "title", affichez le résultat avec la bonne échelle et un titre. » | MATLAB |
+| 1.1 Q2 | « En utilisant la fonction "sign", générez un signal carré de période 3. Affichez le résultat avec la bonne échelle, les unités (axe des abscisses) et un titre. Utilisez la fonction "axis" pour visualiser le signal entre -1.5 et 1.5 (amplitude). » | MATLAB |
+| 1.1 Q3 | « Additionnez les deux signaux générés auparavant (signal cosinus et onde carrée), et vérifiez que la période résultante de l'addition de ces deux signaux est égale au PPCM des deux périodes originales. Affichez le résultat, avec la bonne échelle, les unités (axe des abscisses) et un titre. » | MATLAB, main |
+| 1.1 Q4 | « Maintenant, utilisez la fonction "subplot" combinée avec "plot, de façon à pouvoir afficher les trois courbes sur la même fenêtre Matlab (encore une fois avec la bonne échelle, les unités (axe des abscisses) et un titre pour chaque courbe). » | MATLAB |
 
-### TP 2: Convolution des signaux numériques — NEEDS HANDOUT (statements)
+**1.2 Échantillonnage**
 
-The exact statements and the question numbering are **not available yet**.
+| # | Exact statement | Type |
+|---|---|---|
+| 1.2 Q1 | « Générer un signal sinusoïdal x(t) de période T0 = 1 ms et de durée tmax = 20 ms avec un incrément temporel de 20 µs. Tracer ce signal dans une fenêtre subplot(5,1,1). » | MATLAB (sine or cosine: E-TS1) |
+| 1.2 Q2 | « Échantillonner ce signal avec les fréquences d'échantillonnage fe valant 4kHz, 2kHz, 1.1kHz et 0.9kHz et tracer les signaux x[n] dans les fenêtres (5,1,k). » | MATLAB |
+| 1.2 Q3 | « Tracer les spectres des signaux générés à l'aide de l'instruction 'freqz'. » | MATLAB |
+| 1.2 Q4 | « Observer et conclure. » | interp., main |
 
-| Part | Provisional numbering | Subject and values (unconfirmed) **[SEC]** | Type | Status |
-|---|---|---|---|---|
-| A | A.1–A.6 | Linear convolution of x(n) = 1 (0 ≤ n ≤ N−1) with g(n) = 0.7ⁿ (0 ≤ n ≤ M−1), N = 10, M = 2N. Flip-and-slide method (`fliplr`), result length, FFT method, comparison. Then f(n) = e^{0.1n}, h(n) = e^{−0.1n} with Nf = 3, Mh = 2Nf, by both methods and analytically. | main, MATLAB | needs handout |
-| B | B.1–B.6 | Circular convolution, N = 10: direct formula, then FFT without zero-padding, result length. Then f and h with N = M = 3: direct, FFT and analytic. | main, MATLAB | needs handout |
+**1.3 Quantification**
+
+| # | Exact statement | Type |
+|---|---|---|
+| 1.3 Q1 | « Générer un signal sinusoïdal x(t) de période T0 = 1 ms et de durée tmax = 20 ms avec un incrément temporel de 20 µs. » | MATLAB |
+| 1.3 Q2 | « Déterminer fe la fréquence de Nyquist de ce signal. » (symbol read as fe, lecture probable: E-TS2) | main |
+| 1.3 Q3 | « Échantillonner ce signal avec la fréquence d'échantillonnage 2 × fe. » | MATLAB |
+| 1.3 Q4 | « Quantifier les échantillons trouvés à la question précédente par un quantificateur linéaire (sans bruit de saturation) ayant N = 64 et 256 niveaux. » | MATLAB (amplitude not given: E-TS16) |
+| 1.3 Q5 | « Pour chaque valeur de N, déterminer le rapport signal-à-bruit de quantification. Exprimer les valeurs trouvées en dB et comparer le résultat pratique au résultat théorique. » | main, MATLAB, interp. |
+
+### TP 2: Convolution des signaux numériques [TS-photo]
+
+Source: photos of the handout pages, transcribed word for word by the user. Printed header « TP 0 2 ». Numbering as printed: A.1–A.6, B.1–B.4, B.6 (**there is no B.5**). The handout also prints **Programme 01** (linear convolution) and **Programme 02** (circular convolution): kept verbatim in `matlab/signal/tp2_programme0{1,2}_fascicule.m`, with minimal corrections in `…_corrige.m` (E-TS13, E-TS14).
+
+**Note** (printed at the top of the TP): « Chaque groupe doit rédiger un compte rendu. Pour se faire, chaque groupe doit copier toutes les figures dans un document word. De plus, un compte rendu doit contenir tous les programmes, le calcul analytique, les commentaires, les démonstrations, les résultats, ainsi que les conclusions. Les comptes rendus doivent être dressé à l'enseignent lors de la prochaine séance de TP. » → the reports export to .docx and list where each of the seven items is.
+
+**A. Produit de convolution normal.** « Le produit de convolution est la base de tout le traitement linéaire des signaux. Son expression pour des signaux numériques est : y(n) = x(n) * g(n) = Σ_{m=−∞}^{+∞} x(m) g(n − m). Considérant un signal x(n) de longueur N et un signal g(n) de longueur M. »
+
+| # | Exact statement | Type |
+|---|---|---|
+| A.1 | « Proposer une routine Matlab qui met en œuvre la convolution discrète ; Pour faire le reversement temporel, utiliser la commande fliplr. » | MATLAB |
+| A.2 | « Utiliser cette routine pour le calcul du produit de convolution des deux signaux x(n) et g(n) donnés par : x(n) = 1 pour 0 ≤ n ≤ N−1 ; 0 ailleurs N=10 ; g(n) = 0,7^n 0 ≤ n ≤ M−1 ; 0 ailleurs M=2N » | MATLAB |
+| A.3 | « Vérifier que la longueur du signal y(n) = x(n) * g(n) est de « M+N-1 » ; » | main, MATLAB |
+| A.4 | « Proposer une routine Matlab pour le calcul de la convolution linéaire en utilisant la fft. » | MATLAB |
+| A.5 | « Calculer analytiquement la convolution discrète des séquences suivantes : f(n) = exp(0.1n) 0 ≤ n ≤ M−1 ; 0 ailleurs N=3 ; h(n) = exp(−0.1n) 0 ≤ n ≤ M−1 ; 0 ailleurs M=2N » | main (E-TS12) |
+| A.6 | « Répéter la partie A pour les deux séquences f(n) et h(n). » | MATLAB |
+
+**B. Produit de convolution circulaire.** « Le produit de convolution circulaire de deux suites de longueur N est donné par : y(m) = x(n) ⊗ g(n) = Σ_{n=0}^{N−1} x(n) g(⟨m − n⟩_N) ; 0 ≤ m ≤ N − 1 »
+
+| # | Exact statement | Type |
+|---|---|---|
+| B.1 | « Proposer une routine Matlab pour calculer la convolution circulaire y(n) des deux suites x(n), g(n) données par. x(n) = 1 pour 0 ≤ n ≤ M−1 ; 0 ailleurs ; g(n) = 0,7^n 0 ≤ n ≤ M−1 ; 0 ailleurs M=N=10 » | MATLAB, main |
+| B.2 | « Proposer une routine Matlab pour le calcul de la convolution circulaire des suites précédentes en utilisant la fft. » | MATLAB |
+| B.3 | « Vérifier que la longueur du signal résultant y(n) est N. » | MATLAB |
+| B.4 | « Calculer analytiquement la convolution circulaire des séquences suivantes : f(n) = exp(0.1n) 0 ≤ n ≤ M−1 ; 0 ailleurs N=3 ; h(n) = exp(−0.1n) 0 ≤ n ≤ M−1 ; 0 ailleurs M=N » | main |
+| B.6 | « Répéter la partie B pour les deux séquences f(n) et h(n). » | MATLAB |
 
 ### TP 3: Transformée de Fourier Discrète [TS-p5]
 
@@ -255,8 +294,8 @@ Each entry will get, in the app: what the handout says, why it is a problem, the
 
 | Id | Where | Issue | Proposed handling |
 |---|---|---|---|
-| E-TS1 | TP1 1.2 | Sine or cosine? At fe = 2f0 a sine gives x[n] ≡ 0 while a cosine gives ±1. | Needs handout. Until then, a toggle. |
-| E-TS2 | TP1 1.3 | "Fréquence de Nyquist": fe/2 (usual definition) or 2·fmax (Nyquist rate)? This changes fe. | Needs handout. Until then, a toggle. |
+| E-TS1 | TP1 1.2 | « signal sinusoïdal »: sine or cosine is still not said. At fe = 2f0 a sine gives x[n] ≡ 0 while a cosine gives ±1. | x(t) = sin(2πf0t + φ), φ = 0 by default, φ slider; at fe = 2f0, φ = 0 gives zeros and φ = π/2 gives ±1, used in « Observer et conclure ». |
+| E-TS2 | TP1 1.3 Q2 | « Déterminer fe la fréquence de Nyquist »: the symbol is blurry; same glyph as the « fe » of 1.2 Q2 (lecture probable). The handout calls the minimum sampling frequency 2f0 the "fréquence de Nyquist"; the usual meaning is fe/2. | **Settled**: fe = 2f0 = 2 kHz, Q3 samples at 2 × fe = 4 kHz; no toggle; the usual meaning is explained. |
 | E-TS3 | TP3 Q8 | "retard": the −π/3 is a phase shift (a delay of 1/600 s at 100 Hz). | Explain both views. |
 | E-TS4 | TP3 Q12 | "x5[n] = x4[n] si n ≤ N ; 0 si N ≤ n ≤ 2^p": the ranges overlap at n = N, and the length is 2^p or 2^p + 1. | Use length 2^p; note it. |
 | E-TS5 | TP3 Q1 | tmax = 0.1 s gives N = 100 (`0:N-1`) or 101 (`t = 0:Te:tmax`). With 101 samples, 100 Hz is off-bin and leaks. | Toggle; default N = 100, with the leakage shown for N = 101. |
@@ -266,8 +305,13 @@ Each entry will get, in the app: what the handout says, why it is a problem, the
 | E-TS10 | TP3 Q8 | "effet du retard … comparées à X2(f)": x3 = 5 + cos(…) has amplitude **1**, x2 = 5 + 3cos(…) has amplitude **3**. Compared with X2, the delay's effect is mixed with a factor 1/3 on the lines. | Also compare with 5 + cos(2π100nTe) (amplitude 1) to isolate the delay: same modulus, phase −π/3. |
 | E-TS9 | TP4 II.1 | "ordre du filtre N = 32": 32 is the **number of samples** of h[n]; the filter's order is 2. | Note it. |
 | E-TS11 | TP4 II (microcontroller export, outside the handout) | The IIR filter is given in normalized frequency; programming a board needs a sampling frequency. | Fe = 1000 Hz by default, adjustable. |
+| E-TS12 | TP2 A.5 | f(n) is written on 0 ≤ n ≤ M−1 but labelled N=3. | Typo: f has length N = 3, h has length M = 2N = 6 (both sliders). |
+| E-TS13 | TP2 Programme 01 | n=0:20 gives g 21 samples, not M = 2N = 20; the loop k=0:rg+rx-1 computes one extra, always-zero sample (length rg+rx instead of rg+rx−1); comments « zéros à y » (g), « fx1y1 » (fx1g1), « figure 2 » for figure (3). **Checked by running it in Octave.** | Minimal corrected version shown side by side with a line diff; the TP2 script's own routines are correct. |
+| E-TS14 | TP2 Programme 02 | The loop k=0:length(x) runs N+1 times; at k = 0 it stores y(N−1) in y(1), overwritten at k = 1; the final y is still right, for any x (checked in Octave with a non-constant x). Comment « x et y » (x et g), « figure 2 » for figure (3). | Minimal corrected version (N passes, y(k+1) = y(m), m = k) shown side by side. |
+| E-TS15 | TP1, TP2 | Typos: « TP 0 2 », « combinée avec "plot, », « Pour se faire », « dressé à l'enseignent », « reversement temporel », « données par. »; no question B.5. | Quoted as is; the handout's numbering is kept. |
+| E-TS16 | TP1 1.3 Q4 | The sine's amplitude, hence the quantizer's range, is not given. | A = 1, N levels on [−A, A], mid-interval levels; the SNR does not depend on A. |
 
 ## What is still blocked
 
-1. **Traitement du signal handout (PDF)**: TP1 and TP2 statements and numbering, TP3 §1, the full TP4 "programme fourni", and a word-for-word check of TP3–TP4.
+1. **Traitement du signal handout (PDF)**: TP3 §1, the full TP4 "programme fourni", and a word-for-word check of TP3–TP4. (TP1 and TP2 come from photos since 2026-11-29.)
 2. Automatique: **nothing blocked.** Only E-AE7 (default L) needs your decision.

@@ -1,7 +1,6 @@
 /** Discrete Fourier transform and digital-filter tools (MATLAB fft, fftshift, freqz, conv…). */
 import { cis, type Complex } from './complex'
 import { filter } from './lti'
-import { mul } from './poly'
 
 export interface Spectrum {
   re: number[]
@@ -178,8 +177,19 @@ function sumZinv(c: readonly number[], w: number): Complex {
   return { re, im }
 }
 
-/** Linear convolution (MATLAB conv). */
-export const conv = (a: readonly number[], b: readonly number[]): number[] => mul(a, b)
+/**
+ * Linear convolution (MATLAB conv): y[k] gathers every a[i]·b[k − i], i
+ * increasing (the same sum as poly.mul, kept here so that the signal pages
+ * do not load the polynomial module).
+ */
+export function conv(a: readonly number[], b: readonly number[]): number[] {
+  if (!a.length || !b.length) return []
+  return Array.from({ length: a.length + b.length - 1 }, (_, k) => {
+    let s = 0
+    for (let i = Math.max(0, k - b.length + 1); i <= Math.min(k, a.length - 1); i++) s += a[i] * b[k - i]
+    return s
+  })
+}
 
 /** N-point circular convolution y[m] = Σ x[n] g[(m − n) mod N]. */
 export function cconv(x: readonly number[], g: readonly number[], N = Math.max(x.length, g.length)): number[] {

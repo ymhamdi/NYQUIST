@@ -21,11 +21,11 @@ An interactive companion for the INSAT IIA 3 MATLAB labs, *Traitement du signal*
 <b>33</b> Automatique questions, checked against the handout ·
 <b>60</b> script cells where the engine matches Octave ·
 <b>36</b> random slider positions re-run in Octave on every push ·
-<b>38</b> handout errata ·
+<b>43</b> handout errata ·
 <b>8</b> generated C programs that match the engine exactly ·
 <b>0</b> hand-typed numbers in the French prose
 </p>
-<p align="center"><sub>Every number on this page has a source in <a href="docs/readme-facts.md"><code>docs/readme-facts.md</code></a>. The other side of these numbers: Signal TP1–TP2 have no page (no handout), the Signal TP3–TP4 statements are not verified, and two checks still need a run in real MATLAB.</sub></p>
+<p align="center"><sub>Every number on this page has a source in <a href="docs/readme-facts.md"><code>docs/readme-facts.md</code></a>. The other side of these numbers: Signal TP1–TP2 come from photos of the handout pages, the Signal TP3–TP4 statements are not verified, and two checks still need a run in real MATLAB.</sub></p>
 
 ---
 
@@ -73,7 +73,7 @@ So the cell shown under a question is the submitted script's own cell, with your
 </tr>
 </table>
 
-Each page covers every question of its TP, in the handout's numbering: the 33 questions of the Automatique fascicule (TP1 2, TP2 12, TP3 11, TP4 8) and the 20 transcribed questions of Signal TP3–TP4.
+Each page covers every question of its TP, in the handout's numbering: the 33 questions of the Automatique fascicule (TP1 2, TP2 12, TP3 11, TP4 8) the 24 questions of Signal TP1–TP2 (TP1 13, TP2 11), transcribed word for word from photos of the handout, and the 20 transcribed questions of Signal TP3–TP4.
 
 ---
 
@@ -111,7 +111,7 @@ The random-slider test earned its place. It found a script bug: in Automatique T
 
 ## 04 · The handout, read closely.
 
-The « Errata » page lists 38 issues ([`src/content/errata.ts`](src/content/errata.ts)): 27 in the Automatique fascicule, 11 in the Signal transcription. Each gives what the handout says, the problem, and the choice made. Where the handout leaves a value open, the choice is a slider or a toggle on the TP page, never a silent fix.
+The « Errata » page lists 43 issues ([`src/content/errata.ts`](src/content/errata.ts)): 27 in the Automatique fascicule, 16 in the Signal handout. Two of them are the handout's own TP2 programmes, run in Octave as printed: Programme 01 computes one sample too many with a g one sample too long, Programme 02 runs its loop once too often; each is shown next to its minimal correction, with the changed lines highlighted. Each gives what the handout says, the problem, and the choice made. Where the handout leaves a value open, the choice is a slider or a toggle on the TP page, never a silent fix.
 
 <table>
 <tr>
@@ -159,8 +159,8 @@ No generated program has run on a physical board yet.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="assets/readme/report-cover.jpg" alt="The compte rendu of Automatique TP3 in print view: cover with INSAT, the course, « Compte rendu — TP3 », student, group and date, then the table « Valeurs utilisées » listing each parameter, its value and its origin."><br><b>« Générer le compte rendu »</b><br><sub>Cover, the values used, every question with its answer, derivation and figures at your values, your observations, the script in annex. A4 through the browser's « Enregistrer en PDF ».</sub></td>
-<td width="50%" valign="top"><img src="assets/readme/ds-signal-corrected.jpg" alt="Mode DS, Signal: subject 42, a generated second-order digital filter; seven questions answered, each marked right or wrong with the expected value, and the score 2 / 7."><br><b>Mode DS</b><br><sub>Generated subjects, three kinds per course, corrected with the full derivation. The subject number sits in the URL. The tests check 1 500 subjects against the hand derivations.</sub></td>
+<td width="50%" valign="top"><img src="assets/readme/report-cover.jpg" alt="The compte rendu of Automatique TP3 in print view: cover with INSAT, the course, « Compte rendu — TP3 », student, group and date, then the table « Valeurs utilisées » listing each parameter, its value and its origin."><br><b>« Générer le compte rendu »</b><br><sub>Cover, the values used, every question with its answer, derivation and figures at your values, your observations, the script in annex. A4 through the browser's « Enregistrer en PDF », or a Word document (« Télécharger en Word (.docx) ») with the figures, equations and programmes.</sub></td>
+<td width="50%" valign="top"><img src="assets/readme/ds-signal-corrected.jpg" alt="Mode DS, Signal: subject 42, a generated second-order digital filter; seven questions answered, each marked right or wrong with the expected value, and the score 2 / 7."><br><b>Mode DS</b><br><sub>Generated subjects, three kinds in Automatique and six in Signal, corrected with the full derivation. The subject number sits in the URL. The tests check 2 400 subjects against the hand derivations or closed forms.</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="assets/readme/pz-explorer.jpg" alt="Pole/zero explorer of Signal TP4: a pair of poles and a pair of zeros on the z-plane, the magnitude response in dB, the impulse response, the stability verdict and the MATLAB coefficients b and a."><br><b>Pole/zero explorer</b> (Signal TP4)<br><sub>Drag a pair of poles and a pair of zeros, with the pointer or the keyboard; the responses and the MATLAB coefficients follow.</sub></td>
@@ -234,7 +234,7 @@ The production build, as measured above: `npm run build && npm run preview`.
 1. On the home page, move the pointer to the left edge: Fe drops below 2·fmax and the magenta « Repliement spectral » appears. Move it up: K grows until the z-plane turns red.
 2. « Choisir un TP » → Automatique **TP3**. In question 7, type your guess for the limit of K, then « Vérifier ».
 3. In part II, move the slider « Gain du contrôleur K »: the figures and the MATLAB cells follow. « Copier la cellule », then paste it into MATLAB.
-4. « Générer le compte rendu », then print and choose « Enregistrer en PDF ».
+4. « Générer le compte rendu », then print and choose « Enregistrer en PDF », or « Télécharger en Word (.docx) ».
 5. Signal **TP4**, part II: set « Dénominateur du filtre » to « imprimé » and watch h[n] diverge. The errata link next to it explains why.
 
 <details>
@@ -270,7 +270,7 @@ On Windows Git Bash, prefix the Docker lines with `MSYS_NO_PATHCONV=1` and give 
 |---|---|
 | Numbers on the pages | **Computed** in your browser by the engine, from the scripts' defaults or your slider values. **Checked** against Octave at the defaults and at 36 random positions per CI run, not at every possible position. |
 | Simulink questions | The diagrams are **built from code** by `build_models.m`. CI runs them in an Octave **stand-in** for Simulink, not in Simulink. The real run is still to do. |
-| Signal TP3–TP4 statements | A **second-hand transcription**, marked « Énoncé transcrit, non vérifié » on screen. Signal TP1–TP2 have no page. |
+| Signal statements | TP1–TP2: **photos** of the handout pages, transcribed word for word (one blurry symbol marked « lecture probable »). TP3–TP4: a **second-hand transcription**, marked « Énoncé transcrit, non vérifié » on screen. |
 | Defaults the handout does not give (T, K, tolerance, load torque, command limits, Fe) | **Choices**, each with an errata entry and a slider. |
 | Lighthouse scores | **Measured** on a local production build, one run per page, simulated throttling. Not a field measurement; scores move between runs (an earlier run gave 81 for the Automatique TP4 report, see [`docs/overview.md`](docs/overview.md)). |
 | Generated C | **Compiled** in CI, and **checked** on a PC against the engine. Never run on a board. |
@@ -279,7 +279,7 @@ On Windows Git Bash, prefix the Docker lines with `MSYS_NO_PATHCONV=1` and give 
 
 ## Limits
 
-- **Signal TP1–TP2 are missing**: the author does not have that handout, and nothing is guessed.
+- **Signal TP3–TP4 are not verified**: the author does not have that handout's PDF; TP1–TP2 come from photos of their pages.
 - **Two checks wait for MATLAB**: `build_models` in real Simulink, and the scaling of `c2d(…, 'impulse')`.
 - **Automatique TP4** with the printed inductance (0.011 mH) takes about 0.9 s to recompute: the motor is very stiff, and `stepinfo` uses the same fine grid as the Octave references.
 - **Above target**: 4 pages carry more than 60 KiB of JavaScript; 10 pages score below 100 in mobile performance; Mode DS Automatique shows a layout shift of 0.056 on desktop (target below 0.05).

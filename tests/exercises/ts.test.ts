@@ -52,8 +52,8 @@ describe('Mode DS, Traitement du signal', () => {
     })
   }
   it('every kind appears when the kind is random, and both stable and unstable filters occur', () => {
-    const seen = new Set(Array.from({ length: 60 }, (_, s) => makeExercise(s + 1).kind))
-    expect(seen.size).toBe(3)
+    const seen = new Set(Array.from({ length: 120 }, (_, s) => makeExercise(s + 1).kind))
+    expect(seen.size).toBe(6)
     const stab = new Set(Array.from({ length: 100 }, (_, s) => makeExercise(s + 1, 'filtre').items.find((i) => i.id === 'stable')!.answer))
     expect(stab.size).toBe(2)
     const onb = new Set(Array.from({ length: 100 }, (_, s) => makeExercise(s + 1, 'resolution').items.find((i) => i.id === 'onbin')!.answer))

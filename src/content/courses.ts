@@ -31,8 +31,8 @@ export const COURSES: Course[] = [
     name: 'Traitement du signal',
     blurb: 'Signaux discrets, convolution, transformée de Fourier discrète et filtres numériques, des échantillons au spectre.',
     tps: [
-      { n: 1, title: 'Signaux discrets', status: 'énoncé manquant' },
-      { n: 2, title: 'Convolution des signaux numériques', status: 'énoncé manquant' },
+      { n: 1, title: 'Signaux discrets', status: 'page interactive', path: 'signal/tp1/' },
+      { n: 2, title: 'Convolution des signaux numériques', status: 'page interactive', path: 'signal/tp2/' },
       { n: 3, title: 'Transformée de Fourier Discrète', status: 'page interactive (énoncé non vérifié)', path: 'signal/tp3/' },
       { n: 4, title: 'Analyse des filtres numériques', status: 'page interactive (énoncé non vérifié)', path: 'signal/tp4/' },
     ],

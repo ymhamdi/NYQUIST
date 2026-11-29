@@ -11,12 +11,13 @@ export const TP: TpMeta = {
   title: 'Transformée de Fourier Discrète',
   pages: null,
   verified: false,
+  sourceNote: 'Énoncé transcrit, non vérifié sur le fascicule original.',
   but: 'Étudier l’influence du choix de la fréquence d’échantillonnage et de la durée d’observation d’un signal sur ses caractéristiques temporelles et fréquentielles.',
 }
 
 export const INTRO = 'Le signal analogique x(t) = 3cos(2π100t) est échantillonné à la fréquence d’échantillonnage Fe = 1000 Hz pour donner le signal x1[n].'
 
-const q = (id: string, text: string, types: Question['types']): Question => ({ id, number: id.slice(1), text, page: null, types })
+const q = (id: string, text: string, types: Question['types']): Question => ({ id, number: id.slice(1), text, page: null, source: 'Énoncé transcrit, non vérifié sur le fascicule original', types })
 
 export const QUESTIONS: Question[] = [
   q('Q1', 'Générer le signal x1[n] sur une durée (temps d’acquisition) tmax = 0.1 s.', ['matlab']),

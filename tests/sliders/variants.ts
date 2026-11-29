@@ -8,6 +8,8 @@ import { aeTp1 } from '../../src/engine/tp/aeTp1'
 import { aeTp2 } from '../../src/engine/tp/aeTp2'
 import { aeTp3 } from '../../src/engine/tp/aeTp3'
 import { aeTp4 } from '../../src/engine/tp/aeTp4'
+import { tsTp1 } from '../../src/engine/tp/tsTp1'
+import { tsTp2 } from '../../src/engine/tp/tsTp2'
 import { tsTp3 } from '../../src/engine/tp/tsTp3'
 import { tsTp4 } from '../../src/engine/tp/tsTp4'
 import { parseParams, substitute, type ParamValue } from '../../src/engine/matlabScript'
@@ -29,6 +31,8 @@ export const MODELS: Record<string, (p: any) => Record<string, Record<string, un
   'automatique/tp4_regulation_pid.m': aeTp4,
   'signal/tp3_tfd.m': tsTp3,
   'signal/tp4_filtres_numeriques.m': tsTp4,
+  'signal/tp1_signaux_discrets.m': tsTp1,
+  'signal/tp2_convolution.m': tsTp2,
 }
 
 /** Mulberry32: small seeded PRNG, so a failing variant can be reproduced. */

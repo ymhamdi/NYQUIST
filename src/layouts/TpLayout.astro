@@ -51,6 +51,7 @@ const course = courseOf(tp.course)
     <p class="kicker">{tp.course}{tp.pages ? ` · fascicule p. ${tp.pages}` : ''}</p>
     <h1>TP{tp.number} : {tp.title}</h1>
     {!tp.verified && <p class="note">Énoncé transcrit, non vérifié sur le fascicule original (le fascicule de traitement du signal n'a pas pu être consulté).</p>}
+    {tp.photo && <p class="note">Énoncé transcrit mot à mot depuis des photos des pages du fascicule (fautes de frappe comprises).</p>}
     {
       tp.but && (
         <div class="statement">

@@ -31,6 +31,18 @@
   const notesKey = $derived(`nyq-notes-${store.key}`)
   let who = $state({ name: 'Youssef El Mhamdi', group: 'IIA 3/1', school: 'INSAT' })
   let notes = $state('')
+  let root: HTMLElement
+  let busy = $state('')
+  /** the .docx is built on demand: its code is loaded only on click */
+  async function word() {
+    busy = 'Préparation du document Word…'
+    try {
+      await (await import('../lib/docx')).downloadDocx(root, `compte-rendu-tp${tp.number}-${store.key}.docx`)
+      busy = ''
+    } catch {
+      busy = 'Échec de la création du document Word.'
+    }
+  }
   const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
   $effect(() => {
     try {
@@ -53,13 +65,15 @@
   const show = (v: number | number[]) => (Array.isArray(v) ? v.map((x) => fmt(x, 6)).join(' ; ') : fmt(v, 6))
 </script>
 
-<div class="report">
+<div class="report" bind:this={root}>
   <div class="toolbar no-print card">
     <p>
-      Vérifiez vos nom, groupe et observations, puis <strong>Imprimer → Enregistrer au format PDF</strong>. Les figures et les valeurs sont celles des
+      Vérifiez vos nom, groupe et observations, puis <strong>Imprimer → Enregistrer au format PDF</strong>, ou téléchargez le document Word (figures, formules et programmes compris). Les figures et les valeurs sont celles des
       curseurs du TP ; pour les changer, <a href={tpHref}>revenez à la page du TP</a>.
     </p>
     <button class="btn" type="button" onclick={() => window.print()}>Imprimer / enregistrer en PDF</button>
+    <button class="btn ghost" type="button" onclick={word} disabled={!!busy && busy.endsWith('…')}>Télécharger en Word (.docx)</button>
+    <span role="status">{busy}</span>
   </div>
 
   <section class="cover">
@@ -82,7 +96,7 @@
       <dd>{today}</dd>
     </dl>
     <p class="gen">Calculs et figures produits par Nyquist ; script MATLAB en annexe, exécutable tel quel (mêmes valeurs que les figures).</p>
-    {#if !tp.verified}<p class="gen">Énoncé transcrit, non vérifié sur le fascicule original.</p>{/if}
+    {#if tp.sourceNote}<p class="gen">{tp.sourceNote}</p>{/if}
   </section>
 
   <section class="params">
@@ -105,14 +119,14 @@
   {@render children()}
 
   <section class="obs">
-    <h2>Observations et conclusion</h2>
+    <h2 id="observations">Observations et conclusion</h2>
     <label class="no-print" for="notes">Vos observations (elles apparaissent dans le PDF) :</label>
     <textarea id="notes" class="no-print" rows="8" bind:value={notes} onchange={persist}></textarea>
     <div class="print-only notes">{notes || '…'}</div>
   </section>
 
   <section class="annex">
-    <h2>Annexe — script MATLAB <code>{scriptName}</code></h2>
+    <h2 id="annexe">Annexe — script MATLAB <code>{scriptName}</code></h2>
     <p>Script rendu, avec les valeurs utilisées dans ce compte rendu.</p>
     <pre><code>{#each lines as l, i (i)}<span class="ln"><span class="no" aria-hidden="true">{i + 1}</span>{@html highlightLine(l) || ' '}</span>{/each}</code></pre>
   </section>

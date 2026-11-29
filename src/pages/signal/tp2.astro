@@ -1,0 +1,30 @@
+---
+import PartA from '../../components/ts-tp2/PartA.svelte'
+import PartB from '../../components/ts-tp2/PartB.svelte'
+import { NOTE, TP, questionsOf } from '../../content/tsTp2'
+import TpLayout from '../../layouts/TpLayout.astro'
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const errataBase = `${base}errata/`
+---
+
+<TpLayout
+  tp={TP}
+  description="Convolution linéaire et circulaire : routine avec fliplr, longueur N + M − 1, méthode de la fft et ajout de zéros, calculs analytiques, et les deux programmes du fascicule corrigés. Calculs, figures et code MATLAB qui suivent les curseurs."
+  parts={[
+    { id: 'A', questions: questionsOf('A') },
+    { id: 'B', questions: questionsOf('B') },
+  ]}
+  reportPath="rapport/signal/tp2/"
+  dsPath="ds/signal/"
+>
+  <div class="statement">
+    <p><strong>Note du fascicule</strong></p>
+    <p><q>{NOTE}</q></p>
+    <p class="muted">
+      Le <a href={`${base}rapport/signal/tp2/`}>compte rendu</a> de ce TP contient ces sept éléments ; il s'imprime en PDF et se télécharge en document Word (.docx).
+    </p>
+  </div>
+  <PartA client:idle errataBase={errataBase} />
+  <PartB client:visible errataBase={errataBase} />
+</TpLayout>

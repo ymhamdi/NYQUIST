@@ -16,13 +16,15 @@
   import StepInfoTable from '../StepInfoTable.svelte'
   import LazyPanel from '../LazyPanel.svelte'
   import { SETTLING_DIVISOR, samplingFromSettling } from '../../engine/mcu'
-  import { MCU_DEFAULTS } from '../../content/mcu'
+  import type { McuDefaults } from '../../content/mcu'
 
   interface Props {
+    /** the MCU panel's defaults, from the page (not used in the report) */
+    mcu?: McuDefaults
     report?: boolean
     errataBase: string
   }
-  let { report = false, errataBase }: Props = $props()
+  let { report = false, errataBase, mcu }: Props = $props()
 
   const v = tp4.values
   $effect(() => tp4.restore()) // after hydration: URL and saved values (see tpStore)
@@ -111,7 +113,7 @@
           setpoint: H0,
           duration: c1.t.at(-1)!,
           TsDefault: samplingFromSettling(c4.S_avec.SettlingTime),
-          limitsDefault: MCU_DEFAULTS.reservoir,
+          limitsDefault: mcu!.reservoir,
           measure: "hauteur",
           command: "débit Qe",
           unitMeasure: "m",
