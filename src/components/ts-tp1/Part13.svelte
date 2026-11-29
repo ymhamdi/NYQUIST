@@ -69,7 +69,7 @@
   <article>
     <QuestionHead q={question('1.3.1')} part={part.id} />
     <Predict always={report} id="ts1-1.3.1" kind="number" prompt="Combien de points par période compte ce signal ?" expected={T0 / (c1.t_c[1] - c1.t_c[0])} tolerance={0.001}>
-      <p>Même signal qu'en 1.2 : période T₀ = {fmt(T0 * 1e3)} ms, pas de {fmt((c1.t_c[1] - c1.t_c[0]) * 1e6)} µs, soit {fmt(T0 / (c1.t_c[1] - c1.t_c[0]))} points par période.</p>
+      <p>Même signal qu'en partie {PARTS[1].id} : période T₀ = {fmt(T0 * 1e3)} ms, pas de {fmt((c1.t_c[1] - c1.t_c[0]) * 1e6)} µs, soit {fmt(T0 / (c1.t_c[1] - c1.t_c[0]))} points par période.</p>
       <Plot series={[{ x: tc, y: c1.x13_c, label: 'x(t)', color: 1 }]} xLabel="t (ms)" yLabel="x(t)" summary={`Le sinus de période ${fmt(T0 * 1e3)} ms, pas de ${fmt(stepUs)} µs.`} height={200} />
       <CodeCell script={ts1.script} original={SCRIPT_SOURCE} cell="1.3.1" filename={SCRIPT_NAME} needs={['1.2.1']} />
     </Predict>

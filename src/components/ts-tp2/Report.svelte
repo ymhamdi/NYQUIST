@@ -56,7 +56,7 @@
       </li>
       <li>Les formules fermées de A.5 et B.4, des sommes géométriques, retrouvent les résultats des routines aux arrondis près.</li>
       <li>
-        Programmes du fascicule : le 01 calcule {p1.y.length} valeurs au lieu de {p1.rg + p1.rx - 1} avec un g de {p1.g.length} échantillons ; le 02 tourne une fois de trop mais
+        Programmes du fascicule : le premier (convolution linéaire) calcule {p1.y.length} valeurs au lieu de {p1.rg + p1.rx - 1} avec un g de {p1.g.length} échantillons ; le second (convolution circulaire) tourne une fois de trop mais
         donne le bon résultat ({p2.entete.y.length} valeurs). Les versions corrigées figurent ci-dessus.
       </li>
     </ul>

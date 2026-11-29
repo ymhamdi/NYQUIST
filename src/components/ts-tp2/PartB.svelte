@@ -5,7 +5,7 @@
   import { programme02 } from '../../engine/tp/tsTp2'
   import { fmt } from '../../lib/format'
   import { eq, math, mi, mn, mo, row, sub, underover } from '../../lib/mathml'
-  import { PROGRAMMES, SCRIPT_NAME, SCRIPT_SOURCE, ts2 } from '../../lib/stores/tsTp2.svelte'
+  import { PROGRAMMES, SCRIPT_NAME, SCRIPT_SOURCE, titleOf, ts2 } from '../../lib/stores/tsTp2.svelte'
   import CodeCell from '../CodeCell.svelte'
   import CodeDiff from '../CodeDiff.svelte'
   import Derivation from '../Derivation.svelte'
@@ -67,13 +67,13 @@
       <p>La routine <code>conv_circulaire</code> donne bien {fmt(b1.yc[0], 6)} pour chaque m (écart à la formule : {fmt(b1.ecart_somme, 3)}).</p>
       <Plot series={[{ x: idx(b1.Nc), y: b1.yc, kind: 'stem', label: 'y(m)', color: 3 }]} xLabel="m" yLabel="y(m)" summary={`Convolution circulaire : ${b1.Nc} échantillons, tous égaux à ${fmt(b1.somme_g, 5)}.`} height={200} />
       <CodeCell script={ts2.script} original={SCRIPT_SOURCE} cell="B.1" filename={SCRIPT_NAME} needs={['Routines']} />
-      <h4>Le programme 02 du fascicule</h4>
+      <h4>{titleOf(PROGRAMMES.p02.printed)} du fascicule</h4>
       <p class="note">
         Tel qu'imprimé, sa boucle tourne N + 1 = {N02 + 1} fois (<code>k=0:length(x)</code>). Le premier passage écrit dans y(1) la valeur de y(N − 1), {fmt(printed.premier, 6)},
         aussitôt écrasée au passage suivant : le résultat final est juste, pour tout x. Le commentaire écrit « x et y » pour « x et g ». Version corrigée : N passages, y(k+1) =
         y(m) pour m = k (<a href={`${errataBase}#E-TS14`}>errata E-TS14</a>).
       </p>
-      <CodeDiff {...PROGRAMMES.p02} label="Programme 02 : tel qu'imprimé et corrigé" />
+      <CodeDiff {...PROGRAMMES.p02} label={`${titleOf(PROGRAMMES.p02.printed)} : tel qu'imprimé et corrigé`} />
       <p>Résultat : {printed.entete.y.length} valeurs tel qu'imprimé, {fixed.y.length} une fois corrigé, identiques ({fmt(Math.max(...printed.entete.y.map((y, i) => Math.abs(y - fixed.y[i]))), 3)} d'écart).</p>
     </Predict>
   </article>

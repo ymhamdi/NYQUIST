@@ -5,7 +5,7 @@
   import { programme01 } from '../../engine/tp/tsTp2'
   import { fmt } from '../../lib/format'
   import { eq, math, mi, mo, row, underover } from '../../lib/mathml'
-  import { PROGRAMMES, SCRIPT_NAME, SCRIPT_SOURCE, ts2 } from '../../lib/stores/tsTp2.svelte'
+  import { PROGRAMMES, SCRIPT_NAME, SCRIPT_SOURCE, titleOf, ts2 } from '../../lib/stores/tsTp2.svelte'
   import CodeCell from '../CodeCell.svelte'
   import CodeDiff from '../CodeDiff.svelte'
   import Derivation from '../Derivation.svelte'
@@ -67,7 +67,7 @@
       </p>
       <CodeCell script={ts2.script} original={SCRIPT_SOURCE} cell="A.1" filename={SCRIPT_NAME} needs={['Routines']} />
       <CodeCell script={ts2.script} original={SCRIPT_SOURCE} cell="Routines" filename={SCRIPT_NAME} />
-      <h4>Le programme 01 du fascicule</h4>
+      <h4>{titleOf(PROGRAMMES.p01.printed)} du fascicule</h4>
       <p class="note">
         Tel qu'imprimé, il prend <code>n=0:20</code>, soit {printed.g.length} échantillons de g au lieu de M = 2N = {printed.x.length * 2}, et sa boucle calcule une valeur de trop : y a
         {printed.y.length} échantillons au lieu de {printed.rg + printed.rx - 1}, le dernier toujours nul ({fmt(printed.y[printed.y.length - 1])}). Les commentaires écrivent « y »
@@ -75,7 +75,7 @@
           href={`${errataBase}#E-TS13`}>errata E-TS13</a
         >).
       </p>
-      <CodeDiff {...PROGRAMMES.p01} label="Programme 01 : tel qu'imprimé et corrigé" />
+      <CodeDiff {...PROGRAMMES.p01} label={`${titleOf(PROGRAMMES.p01.printed)} : tel qu'imprimé et corrigé`} />
       <Plot
         series={[
           { x: idx(printed.y.length), y: printed.y, kind: 'stem', label: `fascicule (${printed.y.length} valeurs)`, color: 2 },

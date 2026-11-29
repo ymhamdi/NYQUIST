@@ -10,6 +10,9 @@ import { createTpStore } from '../tpStore.svelte'
 export const SCRIPT_NAME = 'tp2_convolution.m'
 export const SCRIPT_SOURCE = source
 
+/** the title on a programme's first comment line, as printed ("Programme 01 - Convolution linéaire" → "Programme 01") */
+export const titleOf = (src: string) => src.split('\n')[0].replace(/^%\s*/, '').split(' - ')[0]
+
 /** the handout's programmes, as printed and corrected (shown side by side) */
 export const PROGRAMMES = {
   p01: { printed: p01f, fixed: p01c, printedName: 'tp2_programme01_fascicule.m', fixedName: 'tp2_programme01_corrige.m' },
