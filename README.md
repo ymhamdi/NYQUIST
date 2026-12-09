@@ -8,6 +8,8 @@ An interactive companion for the INSAT IIA 3 MATLAB labs, *Traitement du signal*
 
 **Youssef El Mhamdi · IIA 3/1 · INSAT**
 
+**[Open the site: ymhamdi.github.io/NYQUIST](https://ymhamdi.github.io/NYQUIST/)**
+
 [Quick start](#quick-start) · [Try it in 5 minutes](#try-it-in-5-minutes) · [Labelled honestly](#labelled-honestly) · [Where every number comes from](docs/readme-facts.md) · [Build history](docs/overview.md)
 
 [![Octave references](https://github.com/ymhamdi/NYQUIST/actions/workflows/octave-refs.yml/badge.svg)](https://github.com/ymhamdi/NYQUIST/actions/workflows/octave-refs.yml)
@@ -284,7 +286,7 @@ On Windows Git Bash, prefix the Docker lines with `MSYS_NO_PATHCONV=1` and give 
 - **Automatique TP4** with the printed inductance (0.011 mH) takes about 0.9 s to recompute: the motor is very stiff, and `stepinfo` uses the same fine grid as the Octave references.
 - **Above target**: 4 pages carry more than 60 KiB of JavaScript; 10 pages score below 100 in mobile performance; Mode DS Automatique shows a layout shift of 0.056 on desktop (target below 0.05).
 - **Browser checks** (console errors, horizontal scroll, keyboard focus, links) were run with scripts kept outside the repository, so `main` cannot replay them.
-- **Not online**: the repository is private, and the [deploy workflow](.github/workflows/deploy.yml) only runs on demand.
+- **Deploys by hand**: the site is on GitHub Pages since 9 Dec 2026, published by the [deploy workflow](.github/workflows/deploy.yml), which runs on demand (not on every push to `main`).
 
 ---
 
